@@ -7,6 +7,7 @@ import menu from "./delivery-menu.json";
 import ProductDetailsDrawer from "./ProductDetailsDrawer";
 import DeliveryBanner from "../components/DeliveryBanner";
 import { deliveryTierRanges, tierRangeText } from "../lib/tierPriceRanges";
+import { productsFromCatalogPayload } from "./catalogAccept";
 
 type PriceOption = { key: string; label: string; price: number };
 type Offer = { kind: "prime_time" | "multi_ounce"; quantity?: number; price?: number; weight?: string; bonus?: string; perUnitPrice?: number; totalPrice?: number; label: string };
@@ -86,7 +87,7 @@ export default function Catalog({ initialProducts }: { initialProducts?: Product
   const closeDetails=useCallback(()=>setSelectedProduct(null),[]);
   useEffect(() => {
     const controller = new AbortController();
-    fetch("/api/delivery-catalog", { signal: controller.signal }).then((response) => response.ok ? response.json() : Promise.reject()).then((payload) => { if (Array.isArray(payload.products) && payload.products.length >= 50 && payload.products.every((product:Product)=>product.publicProductId&&product.tier&&Array.isArray(product.images))) setProducts(payload.products); }).catch(() => {});
+    fetch("/api/delivery-catalog", { signal: controller.signal }).then((response) => response.ok ? response.json() : Promise.reject()).then((payload) => { const accepted = productsFromCatalogPayload(payload); if (accepted) setProducts(accepted as Product[]); }).catch(() => {});
     return () => controller.abort();
   }, []);
 
