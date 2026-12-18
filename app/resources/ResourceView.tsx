@@ -264,7 +264,8 @@ function resourceJsonLd(page: ResourcePage) {
           dateModified: page.dateModified,
           mainEntityOfPage:
             page.route === "/resources/what-is-a-510-battery" ||
-            page.route === "/resources/what-does-pressure-mean-weed"
+            page.route === "/resources/what-does-pressure-mean-weed" ||
+            page.route === "/resources/how-cannabis-delivery-works-north-york"
               ? { "@type": "WebPage", "@id": canonical, url: canonical }
               : canonical,
           url: canonical,
@@ -402,7 +403,8 @@ export default function ResourceView({ page }: { page: ResourcePage }) {
 
         {view.route === "/resources/thcv-cbg-cbn-minor-cannabinoids-label" ||
         view.route === "/resources/what-is-a-510-battery" ||
-        view.route === "/resources/what-does-pressure-mean-weed" ? null : (
+        view.route === "/resources/what-does-pressure-mean-weed" ||
+        view.route === "/resources/how-cannabis-delivery-works-north-york" ? null : (
           <div className={styles.storeCta}>
             <p>
               Use the live menu for current product details and the store page for current visit information before
