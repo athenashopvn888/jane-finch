@@ -30,7 +30,8 @@ export async function generateMetadata({ params }: ResourceRouteProps): Promise<
     page.route === "/resources/how-to-read-a-cannabis-label" ||
     page.route === "/resources/thcv-cbg-cbn-minor-cannabinoids-label" ||
     page.route === "/resources/what-is-a-510-battery" ||
-    page.route === "/resources/what-does-pressure-mean-weed"
+    page.route === "/resources/what-does-pressure-mean-weed" ||
+    page.route === "/resources/how-cannabis-delivery-works-north-york"
   ) {
     metadata.robots = { index: true, follow: true };
   }

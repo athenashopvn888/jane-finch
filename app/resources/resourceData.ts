@@ -2,6 +2,7 @@ import { SITE_ORIGIN } from "../lib/nap";
 import { howToReadCannabisLabelSeed } from "./howToReadACannabisLabel";
 import { thcvCbgCbnMinorCannabinoidsLabelSeed } from "./thcvCbgCbnMinorCannabinoidsLabel";
 import { whatIsA510BatterySeed } from "./whatIsA510Battery";
+import { howCannabisDeliveryWorksNorthYorkSeed } from "./howCannabisDeliveryWorksNorthYork";
 import { whatDoesPressureMeanWeedSeed } from "./whatDoesPressureMeanWeed";
 import pinkyContent from "./pinkyResourceContent.json";
 
@@ -562,6 +563,7 @@ const seeds: PageSeed[] = [
   thcvCbgCbnMinorCannabinoidsLabelSeed,
   whatIsA510BatterySeed,
   whatDoesPressureMeanWeedSeed,
+  howCannabisDeliveryWorksNorthYorkSeed,
 ];
 
 export const RESOURCE_ROUTE_LABELS: Record<string, string> = {
