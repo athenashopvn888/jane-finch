@@ -6,6 +6,7 @@ import Link from "next/link";
 import menu from "./delivery-menu.json";
 import ProductDetailsDrawer from "./ProductDetailsDrawer";
 import DeliveryBanner from "../components/DeliveryBanner";
+import SixRedLeafTopBanner from "../components/SixRedLeafTopBanner";
 import { deliveryTierRanges, tierRangeText } from "../lib/tierPriceRanges";
 import { productsFromCatalogPayload } from "./catalogAccept";
 
@@ -114,6 +115,7 @@ export default function Catalog({ initialProducts }: { initialProducts?: Product
           <Link href="/visit">Walk-in hub</Link>
         </nav>
       </header>
+      <SixRedLeafTopBanner />
       <DeliveryBanner />
 
       <p className="price-rule-notice delivery-price-rule"><strong>DELIVERY PRICES ONLY.</strong> Delivery orders are charged these prices, not in-store prices. <Link href="/faq#delivery-price-rule">See the FAQ</Link></p>
