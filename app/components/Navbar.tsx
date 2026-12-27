@@ -9,6 +9,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import styles from "./Navbar.module.css";
 import FlowerBogoStrip from "./FlowerBogoStrip";
+import SixRedLeafTopBanner from "./SixRedLeafTopBanner";
 import { isCigaretteRedirectPath } from "../lib/siteConfig";
 
 const FLOWER_LINKS = [
@@ -117,6 +118,7 @@ export default function Navbar() {
   };
 
   return (
+    <>
     <nav className={styles.navbar} id="main-nav" style={FALLBACK.navbar}>
       <div className={styles.topBar} style={FALLBACK.topBar}>
         <Link href="/" className={styles.logo} style={FALLBACK.logo}>
@@ -221,5 +223,7 @@ export default function Navbar() {
       <CohortDeliveryActions />
       {pathname !== "/" ? <FlowerBogoStrip /> : null}
     </nav>
+    <SixRedLeafTopBanner />
+    </>
   );
 }
