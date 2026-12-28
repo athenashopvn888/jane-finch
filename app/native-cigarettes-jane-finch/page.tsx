@@ -5,8 +5,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
+import SafeImage from "../components/SafeImage";
 import styles from "../components/GBPLandingPage.module.css";
+import localStyles from "./nativeCigarettes.module.css";
 import {
+  DELIVERY_HOURS_LABEL,
   DELIVERY_LP_PATH,
   FULL_ADDRESS,
   HOURS_LABEL,
@@ -28,6 +31,9 @@ import {
   faqJsonLd,
 } from "../lib/nap";
 import SccHubLinks from "../components/SccHubLinks";
+import { getLiveMenu } from "../lib/liveMenu";
+import { getItemPriceDisplay } from "../lib/itemPricing";
+import type { ItemProduct } from "../lib/products";
 
 export const metadata: Metadata = {
   title: { absolute: NATIVE_CIG_SEO_TITLE },
@@ -54,13 +60,45 @@ const AREA_TAGS = [
 
 export const dynamic = "force-dynamic";
 
+function isCigaretteCategory(category: string | undefined) {
+  const key = String(category || "").trim().toUpperCase();
+  return key === "CIGARETTE" || key === "CIGARETTES";
+}
+
+function jsonLdHtml(data: unknown) {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
+function cigaretteItemHref(item: ItemProduct) {
+  return item.slug ? `/item/${item.slug}` : NATIVE_CIG_MENU_PATH;
+}
+
 export default async function NativeCigarettesJaneFinchPage() {
   if (!toPublicCigaretteState(await getCigaretteSnapshot()).web) redirect("/items/vapes");
+  const { items } = await getLiveMenu();
+  const cigaretteItems = items.filter((item) => isCigaretteCategory(item.category));
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_ORIGIN },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Native Cigarettes Jane & Sheppard",
+        item: `${SITE_ORIGIN}${NATIVE_CIG_LP_PATH}`,
+      },
+    ],
+  };
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(NATIVE_CIG_FAQS)) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdHtml(faqJsonLd(NATIVE_CIG_FAQS)) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdHtml(breadcrumbJsonLd) }}
       />
       <Navbar />
       <CigaretteSeasonalNotice sticky />
@@ -82,6 +120,78 @@ export default async function NativeCigarettesJaneFinchPage() {
             <Link href={VISIT_PATH} className={styles.secondaryAction}>
               Walk-in hub
             </Link>
+          </div>
+        </section>
+
+        <section className={styles.section} id="live-cigarettes">
+          <h2>Live Native cigarette packs and cartons</h2>
+          <p>
+            These cards come from the same live menu loader as the cigarette category and the store
+            TV feed. Names and posted prices can change. Jane Finch Cannabis sells packs and cartons
+            only.
+          </p>
+          {cigaretteItems.length > 0 ? (
+            <div className={localStyles.productGrid}>
+              {cigaretteItems.map((item) => {
+                const price = getItemPriceDisplay(item.price, item.sku);
+                return (
+                  <Link
+                    className={localStyles.productCard}
+                    href={cigaretteItemHref(item)}
+                    key={item.sku || item.slug || item.name}
+                  >
+                    <div className={localStyles.productMedia}>
+                      {item.image ? (
+                        <SafeImage
+                          src={item.image}
+                          alt={item.name}
+                          loading="lazy"
+                          className={localStyles.productImg}
+                        />
+                      ) : (
+                        <span className={localStyles.productPlaceholder}>{item.name[0] || "C"}</span>
+                      )}
+                    </div>
+                    <div className={localStyles.productBody}>
+                      <h3 className={localStyles.productName}>{item.name}</h3>
+                      <p className={localStyles.productPrice}>
+                        {price.display || "Ask staff for the current price"}
+                      </p>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          ) : (
+            <p className={localStyles.fallback}>
+              The live cigarette feed is empty or gated right now. Open the{" "}
+              <Link href={NATIVE_CIG_MENU_PATH}>cigarette menu</Link> for current pack and carton
+              listings, or call <a href={`tel:${PHONE_INTL}`}>{PHONE_DISPLAY}</a>.
+            </p>
+          )}
+        </section>
+
+        <section className={styles.section} id="packs-cartons">
+          <h2>Packs and cartons only at Jane &amp; Sheppard</h2>
+          <p>
+            {STORE_NAME} sells Native cigarettes as packs and cartons only. There are no loose or
+            single cigarette sales. Adults 19+ must bring valid government photo ID.
+          </p>
+          <p>
+            Walk in at {FULL_ADDRESS}, {INTERSECTION}, North York. The Jane Street counter is{" "}
+            {HOURS_LABEL.toLowerCase()}. Finch Ave W is farther north; this pin is the Jane &amp;
+            Sheppard corridor storefront at {STREET_ADDRESS}.
+          </p>
+          <div className={localStyles.visitFacts}>
+            <strong>{HOURS_LABEL}</strong>
+            <span>{FULL_ADDRESS}</span>
+            <a href={`tel:${PHONE_INTL}`}>Call {PHONE_DISPLAY}</a>
+            <span>Walk-in: 24 hours daily at {STREET_ADDRESS}</span>
+            <span>
+              Delivery: {DELIVERY_HOURS_LABEL}. Courier hours stay on the{" "}
+              <Link href={DELIVERY_LP_PATH}>North York delivery page</Link>.
+            </span>
+            <span>Adults 19+ with valid government photo ID. Packs and cartons only.</span>
           </div>
         </section>
 
@@ -151,12 +261,12 @@ export default async function NativeCigarettesJaneFinchPage() {
 
         <section className={styles.section} id="faq">
           <h2>FAQ: Native cigarettes Jane Finch</h2>
-          <div className={styles.faqList}>
+          <div className={`${styles.faqList} ${localStyles.localFaq}`}>
             {NATIVE_CIG_FAQS.map((item) => (
-              <article className={styles.faqItem} key={item.q}>
-                <h3>{item.q}</h3>
+              <details className={styles.faqItem} key={item.q}>
+                <summary>{item.q}</summary>
                 <p>{item.a}</p>
-              </article>
+              </details>
             ))}
           </div>
         </section>

@@ -268,6 +268,26 @@ export const NATIVE_CIG_FAQS = [
     q: "Do nicotine pouches or grabba have their own Jane Finch landing pages?",
     a: "Not on this wave. When pouches or grabba are listed, they appear on the cigarette category menu. This page owns Native cigarette neighbourhood intent for Jane Finch.",
   },
+  {
+    q: "Does Jane Finch Cannabis sell Native cigarette packs and cartons only, with no loose sales?",
+    a: "Yes. Jane Finch Cannabis sells Native cigarettes as packs and cartons only. There are no loose or single cigarette sales. Walk in at 2728 Jane St, North York, ON M3L 2G6 on the Jane & Sheppard corridor. Adults 19+ with valid government photo ID.",
+  },
+  {
+    q: "Is the Jane & Sheppard Native cigarette counter at 2728 Jane St open 24 hours?",
+    a: "Yes. Jane Finch Cannabis at 2728 Jane St, North York, ON M3L 2G6 is open 24 hours daily. The Jane & Sheppard corridor pin is this Jane Street storefront. Call +1 (437) 524-9336 if you want the address confirmed before you travel.",
+  },
+  {
+    q: "Where do Jane & Sheppard shoppers see live Native cigarette prices and availability?",
+    a: "Current pack and carton names and posted prices come from the live cigarette menu. Listings can change. This Jane & Sheppard page shows the same live feed when products are posted. Confirm with staff at 2728 Jane St if one carton is the reason for the trip.",
+  },
+  {
+    q: "Do I need to be 19+ with photo ID to buy Native cigarette packs or cartons?",
+    a: "Yes. Native cigarette packs and cartons at Jane Finch Cannabis are for adults 19+ with valid government photo ID. Bring ID for every walk-in at 2728 Jane St, North York.",
+  },
+  {
+    q: "Can I walk in or request delivery for Native cigarette packs and cartons near Jane & Sheppard?",
+    a: "Walk-in is available 24 hours daily at 2728 Jane St, North York, ON M3L 2G6. Delivery is a separate courier that runs 10 a.m. to 10 p.m. daily and is not a 24-hour cigarette drop-off. Call +1 (437) 524-9336 for the pin. Adults 19+.",
+  },
 ] as const;
 
 /** Wave 3 nicotine vape FAQPage — North York / Jane–Finch owner. Menu truth stays on /items/vapes. */
