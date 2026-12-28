@@ -3,6 +3,7 @@ import { howToReadCannabisLabelSeed } from "./howToReadACannabisLabel";
 import { thcvCbgCbnMinorCannabinoidsLabelSeed } from "./thcvCbgCbnMinorCannabinoidsLabel";
 import { whatIsA510BatterySeed } from "./whatIsA510Battery";
 import { howCannabisDeliveryWorksNorthYorkSeed } from "./howCannabisDeliveryWorksNorthYork";
+import { whatIsDecarboxylationSeed } from "./whatIsDecarboxylation";
 import { whatDoesPressureMeanWeedSeed } from "./whatDoesPressureMeanWeed";
 import pinkyContent from "./pinkyResourceContent.json";
 
@@ -564,6 +565,7 @@ const seeds: PageSeed[] = [
   whatIsA510BatterySeed,
   whatDoesPressureMeanWeedSeed,
   howCannabisDeliveryWorksNorthYorkSeed,
+  whatIsDecarboxylationSeed,
 ];
 
 export const RESOURCE_ROUTE_LABELS: Record<string, string> = {
