@@ -76,7 +76,14 @@ function cigaretteItemHref(item: ItemProduct) {
 export default async function NativeCigarettesJaneFinchPage() {
   if (!toPublicCigaretteState(await getCigaretteSnapshot()).web) redirect("/items/vapes");
   const { items } = await getLiveMenu();
-  const cigaretteItems = items.filter((item) => isCigaretteCategory(item.category));
+  const seen = new Set<string>();
+  const cigaretteItems = items.filter((item) => {
+    if (!isCigaretteCategory(item.category)) return false;
+    const key = item.slug || item.sku || item.name;
+    if (!key || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -124,11 +131,11 @@ export default async function NativeCigarettesJaneFinchPage() {
         </section>
 
         <section className={styles.section} id="live-cigarettes">
-          <h2>Live Native cigarette packs and cartons</h2>
+          <h2>Live cigarette category listings</h2>
           <p>
             These cards come from the same live menu loader as the cigarette category and the store
-            TV feed. Names and posted prices can change. Jane Finch Cannabis sells packs and cartons
-            only.
+            TV feed. Names and posted prices can change. Native cigarettes are sold as packs and
+            cartons only.
           </p>
           {cigaretteItems.length > 0 ? (
             <div className={localStyles.productGrid}>
@@ -138,7 +145,7 @@ export default async function NativeCigarettesJaneFinchPage() {
                   <Link
                     className={localStyles.productCard}
                     href={cigaretteItemHref(item)}
-                    key={item.sku || item.slug || item.name}
+                    key={item.slug || item.sku || item.name}
                   >
                     <div className={localStyles.productMedia}>
                       {item.image ? (

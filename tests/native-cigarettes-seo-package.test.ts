@@ -21,6 +21,7 @@ test("native cigarettes LP keeps URL, title, H1, and canonical", () => {
 
 test("native cigarettes LP adds live cards, packs-only copy, details FAQs, and JSON-LD", () => {
   assert.match(page, /getLiveMenu/);
+  assert.match(page, /seen\.has\(key\)/);
   assert.match(page, /CIGARETTE/);
   assert.match(page, /\/item\/\$\{item\.slug\}/);
   assert.match(page, /NATIVE_CIG_MENU_PATH/);
