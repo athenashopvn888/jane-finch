@@ -1,5 +1,6 @@
 "use client";
 
+import SodDeliveryScript from "next/script";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -225,6 +226,8 @@ export default function Catalog({ initialProducts }: { initialProducts?: Product
 
       <footer><Image src="/jfc-mark.webp" alt="" width={32} height={32} /><span>Jane Finch Cannabis delivery menu</span><strong>19+</strong></footer>
       <ProductDetailsDrawer product={selectedProduct} storeName="Jane Finch Cannabis" onClose={closeDetails} pricing={selectedProduct?<ProductPricing product={selectedProduct}/>:null}/>
+      <div data-sod-nonflower-menu="JFC" />
+      <SodDeliveryScript src="https://milestone-1-demo.vercel.app/delivery-nonflower.js" strategy="afterInteractive" />
     </main>
   );
 }
