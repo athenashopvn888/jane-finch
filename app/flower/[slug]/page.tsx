@@ -161,8 +161,8 @@ export default async function FlowerPage({
   const isTopTier = TOP_TIERS.includes(flower.tier);
 
   // Weight label for 5g column depends on tier
-  const fiveGLabel = isTopTier ? "6g" : "5g";
-  const fiveGGrams = isTopTier ? 6 : 5;
+  const fiveGLabel = flower.secondPack ?? (isTopTier ? "6g" : "5g");
+  const fiveGGrams = fiveGLabel === "6g" ? 6 : 5;
 
   const dealFor = (kind: "3g" | "6g"): BoardDeal | null => {
     const deal = kind === "3g" ? tierConfig?.deal3g : tierConfig?.deal6g;
@@ -173,7 +173,7 @@ export default async function FlowerPage({
 
   const prices = [
     { label: "3g", grams: tierConfig?.deal3g?.grams ?? 3, p: flower.price3g, deal: dealFor("3g") },
-    { label: fiveGLabel, grams: fiveGGrams, p: flower.price5g, deal: dealFor("6g") },
+    { label: fiveGLabel, grams: fiveGGrams, p: flower.price5g, deal: fiveGGrams === 6 ? dealFor("6g") : null },
     { label: "14g", grams: 14, p: flower.price14g, deal: null as BoardDeal | null },
     { label: "28g", grams: 28, p: flower.price28g, deal: null as BoardDeal | null },
   ].filter((x) => x.p !== null);
