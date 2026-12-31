@@ -42,7 +42,7 @@ export default function FlowerCard({
 }) {
   const tierCfg = TIER_CONFIG[tierKey];
   const deal3 = tierCfg?.deal3g ?? null;
-  const deal6 = tierCfg?.deal6g ?? null;
+  const deal6 = flower.secondPack === "5g" ? null : tierCfg?.deal6g ?? null;
   const isBogoTier = isBogoDeal(deal6);
 
   const weights: WeightOption[] = [];
