@@ -1,4 +1,5 @@
 "use client";
+import SetbCard from "./SetbCard";
 import { CIGARETTE_FLASH_MESSAGE, isCigaretteFlashWindow } from "../tv/flashMessages";
 import { useCigaretteState } from "../components/CigaretteStateProvider";
 import { readCigaretteTvHeader } from "../lib/cigDecision";
@@ -388,6 +389,9 @@ export default function TV2Page() {
                 );
               }
 
+              if (card.id === "CIGARETTES" && tvCig.show && filtered.length) {
+                return <SetbCard postersOn={!daytime} key={card.id} title={isCig && !tvCig.show ? "🚬 BACKWOODS" : card.title} items={filtered} />;
+              }
               return (
                 <ItemCard key={card.id} title={isCig && !tvCig.show ? "🚬 BACKWOODS" : card.title} accent={card.accent}
                   items={filtered} hiIdx={highlights[card.id]||0} preset={card.preset}
